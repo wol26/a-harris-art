@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- A. Harris website · version 2026-12-04-series -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -93,6 +94,26 @@ footer nav a{font-size:14px;padding:6px 0}
 .fc .b .mail{font-size:12px}
 .fc .b .tap{font-size:12px;margin-top:12px}
 @media(max-width:600px){.lb{padding-top:56px}.lb .fc{--mh:68vh}}
+/* Sidebar: name + menu on the left, fixed while scrolling (desktop); sticky bar on top (phone) */
+@media(min-width:900px){
+  header{position:fixed;top:0;left:0;bottom:0;width:230px;flex-direction:column;flex-wrap:nowrap;align-items:flex-start;justify-content:flex-start;gap:26px;padding:40px 28px;margin:0;max-width:none;overflow-y:auto;background:var(--bg);z-index:5}
+  header nav ul{flex-direction:column;gap:2px}
+  header nav a{padding:5px 0}
+  main{margin:0 0 0 230px;max-width:1240px;padding:22px 48px 56px}
+  footer{margin:0 0 0 230px;max-width:1240px;padding-left:48px;padding-right:48px}
+}
+@media(max-width:899px){
+  header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);flex-wrap:nowrap;flex-direction:column;align-items:flex-start;gap:2px;padding:12px max(5vw,16px) 0}
+  header .name{font-size:19px}
+  header nav{width:100%}
+  header nav ul{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:0 20px}
+  header nav ul::-webkit-scrollbar{display:none}
+  header nav a{white-space:nowrap;padding:10px 0}
+}
+.thumb .t{position:relative;overflow:hidden}
+.thumb .t>img{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;object-fit:contain}
+@media(min-width:900px){.wall-grid{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}}
+.serieshead{margin-top:44px}.serieshead:first-of-type{margin-top:8px}
 @media(prefers-reduced-motion:reduce){.inner{transition:none}}
 @media(max-width:600px){header{padding-top:20px}}
 /* Filters above "All Paintings" (built automatically from year/series) */
@@ -132,16 +153,16 @@ footer nav a{font-size:14px;padding:6px 0}
     <div class="stream" id="track"></div>
   </section>
 
-  <section data-page="paintings">
-    <h1>Paintings</h1>
-    <p class="hint">Tap a painting to see title, year and price.</p>
-    <div id="series"></div>
-  </section>
-
   <section data-page="all-paintings">
     <h1>All Paintings</h1>
+    <p class="hint">Tap a painting to enlarge it, tap again for details.</p>
     <div class="filters" id="filters"></div>
     <div class="wall-grid" id="all"></div>
+  </section>
+
+  <section data-page="series">
+    <h1>Series</h1>
+    <div id="serieslist"></div>
   </section>
 
   <section data-page="exhibitions">
@@ -211,7 +232,7 @@ const FALLBACK = {
     {field:"contact_text", value:"For enquiries about available works, commissions or studio visits:"}
   ]
 };
-const PAGES = [["paintings","Paintings"],["all-paintings","All Paintings"],["exhibitions","Exhibitions"],["about","About"],["contact","Contact"]];
+const PAGES = [["all-paintings","All Paintings"],["series","Series"],["exhibitions","Exhibitions"],["about","About"],["contact","Contact"]];
 
 // ---------- Helpers ----------
 const $ = id => document.getElementById(id);
@@ -259,7 +280,26 @@ function toWork(r){
   };
 }
 const mailto=wk=>`mailto:${EMAIL}?subject=${encodeURIComponent("Enquiry: "+wk.title+(wk.year?" ("+wk.year+")":""))}`;
-function pic(wk){return wk.bild?`<img src="${esc(wk.bild)}" alt="${esc(wk.title)}" loading="lazy" decoding="async" style="object-fit:contain">`:`<div style="aspect-ratio:4/5;width:100%;background:#f2f2f2"></div>`}
+// ---------- Placeholder paintings (shown when an image is missing) ----------
+const PALS=[["#dfe6e4","#3d6f86","#9fc2c9","#e9d9b8","#1f3b4d"],["#efe9df","#c96f4a","#e3b58a","#6d8a96","#2f2a26"],["#e7ecef","#26496b","#7fa3bd","#d24f3a","#f2efe6"],["#ece6d6","#7b8f5a","#c7c08c","#3e4a36","#e09f5c"],["#f1ece4","#d9a6a0","#b7c3c9","#8a6f5c","#f8f4ee"],["#e9e4ee","#5b4f7a","#c3b5d6","#e8c36a","#2c2738"],["#f0e6d8","#b9472f","#e7c39a","#2e3e57","#f6efe3"],["#e5ebdf","#4f7d4b","#b8d0a4","#d9c55b","#22301f"]];
+function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function phURI(key){
+  let h=7; for(const ch of String(key||"x")) h=(h*31+ch.charCodeAt(0))|0;
+  const r=rng(h), p=PALS[Math.abs(h)%PALS.length], ar=[[4,5],[5,4],[3,4],[1,1],[4,3]][Math.abs(h>>3)%5], W=ar[0]*120, H=ar[1]*120;
+  let s=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}"><rect width="${W}" height="${H}" fill="${p[0]}"/>`;
+  for(let i=0;i<6;i++){const w=W*(.35+r()*.6),hh=H*(.15+r()*.45),x=r()*W-w*.2,y=r()*H-hh*.2;s+=`<rect x="${x|0}" y="${y|0}" width="${w|0}" height="${hh|0}" fill="${p[1+Math.floor(r()*4)]}" opacity="${(.35+r()*.5).toFixed(2)}" rx="${(r()*20)|0}"/>`}
+  for(let i=0;i<3;i++){const y=r()*H;s+=`<path d="M-20 ${y|0} C ${W*.3|0} ${(y+(r()-.5)*H*.4)|0}, ${W*.7|0} ${(y+(r()-.5)*H*.4)|0}, ${W+20} ${(y+(r()-.5)*H*.2)|0}" stroke="${p[1+Math.floor(r()*4)]}" stroke-width="${(6+r()*28)|0}" fill="none" stroke-linecap="round" opacity="${(.5+r()*.4).toFixed(2)}"/>`}
+  s+=`</svg>`;
+  return "data:image/svg+xml;charset=utf-8,"+encodeURIComponent(s);
+}
+// If an image can't be found: first try without the "images/" folder, then show a placeholder painting
+window.addEventListener('error',e=>{
+  const t=e.target; if(!t||t.tagName!=='IMG')return;
+  const src=t.getAttribute('src')||''; if(src.startsWith('data:'))return;
+  if(!t.dataset.tried&&src.includes('images/')){t.dataset.tried='1';t.src=src.replace('images/','');return}
+  t.src=phURI(t.dataset.ph||t.alt);
+},true);
+function pic(wk){return `<img src="${esc(wk.bild||phURI(wk.title))}" alt="${esc(wk.title)}" data-ph="${esc(wk.title)}" loading="lazy" decoding="async" style="object-fit:contain">`}
 function facts(wk){return [wk.year,wk.medium,wk.size].filter(Boolean)}
 function backInfo(wk){
   return `<i>${esc(wk.title)}</i>`+facts(wk).map(v=>`<span>${esc(v)}</span>`).join('')+
@@ -285,9 +325,12 @@ function card(wk){
 }
 
 // ---------- Build pages ----------
+const LISTS={};   // which paintings the enlarged view pages through
+const thumb=(wk,i,list)=>`<button class="thumb" data-i="${i}" data-list="${esc(list)}" aria-label="${esc(wk.title)}"><div class="t">${pic(wk)}</div><span><i>${esc(wk.title)}</i>${wk.year?', '+esc(wk.year):''}</span></button>`;
 function renderAll(filter){
-  const list=WORKS.map((wk,i)=>[wk,i]).filter(([wk])=>!filter||wk.year===filter||wk.series===filter);
-  $('all').innerHTML=list.length?list.map(([wk,i])=>`<button class="thumb" data-i="${i}" aria-label="${esc(wk.title)}"><div class="t">${pic(wk)}</div><span><i>${esc(wk.title)}</i>${wk.year?', '+esc(wk.year):''}</span></button>`).join(''):'<p class="empty">No works yet.</p>';
+  const list=WORKS.map((wk,i)=>[wk,i]).filter(([wk])=>!filter||wk.year===filter);
+  LISTS["__all"]=list.map(x=>x[1]);
+  $('all').innerHTML=list.length?list.map(([wk,i])=>thumb(wk,i,"__all")).join(''):'<p class="empty">No works yet.</p>';
 }
 function build(data){
   WORKS=data.works.map(toWork).filter(w=>w.title||w.bild);
@@ -306,14 +349,18 @@ function build(data){
   $('track').innerHTML=home.map(wk=>`<figure class="slide"><div class="wall">${flipCard(wk)}</div>
     <figcaption class="cap"><i>${esc(wk.title)}</i>${[wk.size,wk.medium.toLowerCase(),wk.year].filter(Boolean).map(v=>', '+esc(v)).join('')}</figcaption></figure>`).join('')||'<p class="empty">No works yet.</p>';
 
-  // Paintings: grouped by series
-  const groups=[...new Set(WORKS.map(w=>w.series||"Works"))];
-  $('series').innerHTML=groups.map(g=>`<h2>${esc(g)}</h2><div class="grid">${WORKS.filter(w=>(w.series||"Works")===g).map(card).join('')}</div>`).join('');
+  // Series: one tile grid per series (column "series" in the sheet, order = first appearance)
+  const groups=[...new Set(WORKS.map(w=>w.series).filter(Boolean))];
+  $('serieslist').innerHTML=groups.length?groups.map(g=>{
+    const idx=WORKS.map((w,i)=>[w,i]).filter(([w])=>w.series===g);
+    LISTS[g]=idx.map(x=>x[1]);
+    return `<h2 class="serieshead">${esc(g)}</h2><div class="wall-grid">${idx.map(([w,i])=>thumb(w,i,g)).join('')}</div>`;
+  }).join(''):'<p class="empty">No series yet. Fill in the column “series” in the sheet.</p>';
 
   // All Paintings + automatic filters
   const years=[...new Set(WORKS.map(w=>w.year).filter(Boolean))];
   const ser=[...new Set(WORKS.map(w=>w.series).filter(Boolean))];
-  const chips=[...(years.length>1?years:[]),...(ser.length>1?ser:[])];
+  const chips=years.length>1?years:[];
   $('filters').innerHTML=chips.length?[`<button data-f="" aria-pressed="true">All</button>`,...chips.map(c=>`<button data-f="${esc(c)}" aria-pressed="false">${esc(c)}</button>`)].join(''):'';
   renderAll('');
 
@@ -322,7 +369,7 @@ function build(data){
 
   // About: first image large, then text; further images in a grid (order as in the sheet)
   const img=(d,cap)=>{const src=d?emb(/^https?:\/\//i.test(d)||d.startsWith("images/")?d:"images/"+d):"";
-    return src?`<img src="${esc(src)}" alt="${esc(cap)}" loading="lazy" onerror="this.outerHTML='<div class=&quot;ph&quot;>Image not found</div>'">`:`<div class="ph">Photo</div>`};
+    return src?`<img src="${esc(src)}" alt="${esc(cap)}" data-ph="${esc(cap||d)}" loading="lazy">`:`<div class="ph">Photo</div>`};
   let html="", heroDone=false, grid=[], intro=null;
   const closeIntro=()=>{if(intro!==null){html+=`<div class="intro">${intro.fig}<div class="txtcol">${intro.txt}</div></div>`;intro=null}};
   const flush=()=>{closeIntro();if(grid.length){html+=`<div class="photos">${grid.join('')}</div>`;grid=[]}};
@@ -374,22 +421,24 @@ $('filters').addEventListener('click',e=>{
 });
 
 const lb=$('lb'); let lbi=0;
-function openLb(i){
-  lbi=(i+WORKS.length)%WORKS.length; const wk=WORKS[lbi];
+let lbList=[], lbPos=0;
+function openLb(pos,list){
+  if(list)lbList=list; if(!lbList.length)lbList=WORKS.map((w,i)=>i);
+  lbPos=(pos+lbList.length)%lbList.length; lbi=lbList[lbPos]; const wk=WORKS[lbi];
   const box=$('lbcard'); box.innerHTML=flipCard(wk);
-  $('lbcount').textContent=`${lbi+1} / ${WORKS.length}`;
+  $('lbcount').textContent=`${lbPos+1} / ${lbList.length}`;
   lb.classList.add('on'); document.body.style.overflow='hidden';
   $('lbx').focus();
 }
 function closeLb(){lb.classList.remove('on');document.body.style.overflow='';const t=document.querySelector(`.thumb[data-i="${lbi}"]`);if(t)t.focus()}
-$('all').addEventListener('click',e=>{const t=e.target.closest('.thumb');if(t)openLb(+t.dataset.i)});
+document.addEventListener('click',e=>{const t=e.target.closest('.thumb');if(!t)return;const list=LISTS[t.dataset.list]||[];openLb(Math.max(0,list.indexOf(+t.dataset.i)),list)});
 $('lbx').addEventListener('click',closeLb);
-lb.addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(b)openLb(lbi+ +b.dataset.d);else if(e.target===lb)closeLb()});
-document.addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')closeLb();if(e.key==='ArrowRight')openLb(lbi+1);if(e.key==='ArrowLeft')openLb(lbi-1)});
+lb.addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(b)openLb(lbPos+ +b.dataset.d);else if(e.target===lb)closeLb()});
+document.addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')closeLb();if(e.key==='ArrowRight')openLb(lbPos+1);if(e.key==='ArrowLeft')openLb(lbPos-1)});
 
 function route(){
   const ids=['home',...PAGES.map(p=>p[0])];
-  const h=location.hash.slice(1); const id=ids.includes(h)?h:'home';
+  let h=location.hash.slice(1); if(h==='paintings')h='all-paintings'; const id=ids.includes(h)?h:'home';
   document.querySelectorAll('section[data-page]').forEach(s=>s.classList.toggle('on',s.dataset.page===id));
   document.querySelectorAll('nav a[data-id]').forEach(a=>{if(a.dataset.id===id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   if(lb.classList.contains('on'))closeLb();

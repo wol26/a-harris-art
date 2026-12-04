@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- A. Harris website · version 2026-12-04-info -->
+<!-- A. Harris website · version 2026-12-04-about -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -128,6 +128,15 @@ footer nav a{font-size:14px;padding:6px 0}
 .pcinfo .enq{color:var(--mute);text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
 .pcinfo .enq:hover{color:var(--ink)}
 @media(max-width:600px){.lb .pc{--mh:62vh}}
+/* About: small portrait + text box */
+.aboutwrap{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:36px;align-items:start;max-width:900px;margin-top:8px}
+.aboutimg{margin:0}
+.aboutimg img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover}
+.aboutimg figcaption{font-size:12px;color:var(--mute);margin-top:8px}
+.aboutbox{background:#f6f5f3;padding:28px 32px;border-radius:2px}
+.aboutbox p{margin:0 0 14px;font-size:16px;line-height:1.7;max-width:60ch}
+.aboutbox p:last-child{margin-bottom:0}
+@media(max-width:700px){.aboutwrap{grid-template-columns:1fr;gap:20px}.aboutimg{max-width:220px}.aboutbox{padding:22px 20px}}
 .serieshead{margin-top:44px}.serieshead:first-of-type{margin-top:8px}
 @media(prefers-reduced-motion:reduce){.inner{transition:none}}
 @media(max-width:600px){header{padding-top:20px}}
@@ -180,17 +189,10 @@ footer nav a{font-size:14px;padding:6px 0}
     <div id="serieslist"></div>
   </section>
 
-  <section data-page="exhibitions">
-    <h1>Exhibitions</h1>
-    <ul class="list" id="exh"></ul>
-  </section>
-
   <section data-page="about">
     <div class="about">
       <h1>About</h1>
       <div id="aboutbody"></div>
-      <h2 class="cvhead" id="cvtitle">CV</h2>
-      <div id="cvlist"></div>
     </div>
   </section>
 
@@ -247,7 +249,7 @@ const FALLBACK = {
     {field:"contact_text", value:"For enquiries about available works, commissions or studio visits:"}
   ]
 };
-const PAGES = [["all-paintings","All Paintings"],["series","Series"],["exhibitions","Exhibitions"],["about","About"],["contact","Contact"]];
+const PAGES = [["all-paintings","All Paintings"],["series","Series"],["about","About"],["contact","Contact"]];
 
 // ---------- Helpers ----------
 const $ = id => document.getElementById(id);
@@ -388,33 +390,15 @@ function build(data){
   $('filters').innerHTML=chips.length?[`<button data-f="" aria-pressed="true">All</button>`,...chips.map(c=>`<button data-f="${esc(c)}" aria-pressed="false">${esc(c)}</button>`)].join(''):'';
   renderAll('');
 
-  // Exhibitions
-  $('exh').innerHTML=data.exhibitions.map(e=>`<li><span class="y">${esc(e.year)}</span><span><i>${esc(e.title)}</i>${e.place?'<br>'+esc(e.place):''}</span></li>`).join('');
-
-  // About: first image large, then text; further images in a grid (order as in the sheet)
-  const img=(d,cap)=>{const src=d?emb(/^https?:\/\//i.test(d)||d.startsWith("images/")?d:"images/"+d):"";
-    return src?`<img src="${esc(src)}" alt="${esc(cap)}" data-ph="${esc(cap||d)}" loading="lazy">`:`<div class="ph">Photo</div>`};
-  let html="", heroDone=false, grid=[], intro=null;
-  const closeIntro=()=>{if(intro!==null){html+=`<div class="intro">${intro.fig}<div class="txtcol">${intro.txt}</div></div>`;intro=null}};
-  const flush=()=>{closeIntro();if(grid.length){html+=`<div class="photos">${grid.join('')}</div>`;grid=[]}};
-  for(const r of data.about){
-    const art=String(r.type||"").toLowerCase(), inhalt=r.content||"", cap=r.caption||"";
-    if(art==="image"||art==="photo"){
-      const fig=`<figure>${img(inhalt,cap)}${cap?`<figcaption>${esc(cap)}</figcaption>`:''}</figure>`;
-      if(!heroDone){heroDone=true;intro={fig:fig.replace('<figure>','<figure class="hero">'),txt:""}}
-      else{closeIntro();grid.push(fig)}
-    } else if(inhalt){
-      const paras=inhalt.split(/\n\s*\n/).map(t=>`<p class="txt">${esc(t)}</p>`).join('');
-      if(intro!==null&&!grid.length) intro.txt+=paras; else {flush(); html+=paras}
-    }
-  }
-  flush();
-  if(!data.about.length&&S.bio) html=`<p class="txt">${esc(S.bio)}</p>`;
-  $('aboutbody').innerHTML=html;
-  // CV: grouped by section
-  const areas=[...new Set(data.cv.map(r=>r.section||""))];
-  $('cvtitle').hidden=!data.cv.length;
-  $('cvlist').innerHTML=areas.map(a=>`<h2>${esc(a)}</h2><ul class="list">${data.cv.filter(r=>(r.section||"")===a).map(r=>`<li><span class="y">${esc(r.year)}</span><span>${esc(r.text)}</span></li>`).join('')}</ul>`).join('');
+  // About: one photo (first image row in the sheet) with the text beside it in a quiet box
+  const firstImg=data.about.find(r=>/^(image|photo)$/i.test(String(r.type||"").trim()));
+  const texts=data.about.filter(r=>String(r.type||"").trim().toLowerCase()==="text"&&r.content).map(r=>r.content).join("\n\n")||S.bio||"";
+  const ph=firstImg&&firstImg.content?emb(/^https?:\/\//i.test(firstImg.content)||firstImg.content.startsWith("images/")?firstImg.content:"images/"+firstImg.content):"";
+  const cap=firstImg?(firstImg.caption||""):"";
+  $('aboutbody').innerHTML=`<div class="aboutwrap">
+    ${ph?`<figure class="aboutimg"><img src="${esc(ph)}" alt="${esc(cap||"Portrait")}" data-ph="${esc(cap||"portrait")}">${cap?`<figcaption>${esc(cap)}</figcaption>`:''}</figure>`:''}
+    ${texts?`<div class="aboutbox">${texts.split(/\n\s*\n/).map(t=>`<p>${esc(t)}</p>`).join('')}</div>`:''}
+  </div>`;
 
   // Contact
   $('kontakttext').textContent=S.contact_text||"";
@@ -473,7 +457,7 @@ addEventListener('hashchange',route);
 
 // ---------- Start: load all sheets at once ----------
 (async()=>{
-  const keys=["works","exhibitions","cv","about","settings"];
+  const keys=["works","about","settings"];
   const res=await Promise.all(keys.map(load));
   const data=Object.fromEntries(keys.map((k,i)=>[k,res[i].rows]));
   build(data); route(); $('main').classList.remove('loading');

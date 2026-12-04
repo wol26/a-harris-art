@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- A. Harris website · version 2026-12-04-about -->
+<!-- A. Harris website · version 2026-12-04-about3 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -133,10 +133,10 @@ footer nav a{font-size:14px;padding:6px 0}
 .aboutimg{margin:0}
 .aboutimg img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover}
 .aboutimg figcaption{font-size:12px;color:var(--mute);margin-top:8px}
-.aboutbox{background:#f6f5f3;padding:28px 32px;border-radius:2px}
+.aboutbox{padding:0}
 .aboutbox p{margin:0 0 14px;font-size:16px;line-height:1.7;max-width:60ch}
 .aboutbox p:last-child{margin-bottom:0}
-@media(max-width:700px){.aboutwrap{grid-template-columns:1fr;gap:20px}.aboutimg{max-width:220px}.aboutbox{padding:22px 20px}}
+@media(max-width:700px){.aboutwrap{grid-template-columns:1fr;gap:20px}.aboutimg{max-width:220px}.aboutbox{padding:0}}
 .serieshead{margin-top:44px}.serieshead:first-of-type{margin-top:8px}
 @media(prefers-reduced-motion:reduce){.inner{transition:none}}
 @media(max-width:600px){header{padding-top:20px}}
@@ -215,7 +215,6 @@ footer nav a{font-size:14px;padding:6px 0}
 
 <footer>
   <span id="copy"></span>
-  <nav aria-label="Footer"><ul id="nav2"></ul></nav>
   <span class="note" id="srcnote"></span>
 </footer>
 
@@ -368,7 +367,7 @@ function build(data){
   $('copy').textContent=`© ${new Date().getFullYear()} ${name}. All rights reserved.`;
 
   const navHtml=PAGES.map(([id,l])=>`<li><a href="#${id}" data-id="${id}">${l}</a></li>`).join('');
-  $('nav').innerHTML=navHtml; $('nav2').innerHTML=navHtml;
+  $('nav').innerHTML=navHtml;
 
   // Home page: column "homepage" = yes; if the column is empty everywhere → show all
   const anyMarked=WORKS.some(w=>w.home!==null);

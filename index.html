@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- A. Harris website · version 2026-12-04-green -->
+<!-- A. Harris website · version 2026-12-04-font -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -7,7 +7,7 @@
 <title>A. Harris</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /* Test version: content from Google Sheets. Same design as the original site. */
 :root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:light;--bg:#fff;--ink:#1a1a1a;--mute:#707070;--line:#e8e8e8;--tile:#fff;--red:#c0392b;--sans:"Helvetica Neue",Helvetica,Inter,Arial,sans-serif}
@@ -138,16 +138,16 @@ footer nav a{font-size:14px;padding:6px 0}
 .aboutbox p:last-child{margin-bottom:0}
 @media(max-width:700px){.aboutwrap{grid-template-columns:1fr;gap:20px}.aboutimg{max-width:220px}.aboutbox{padding:0}}
 /* Series tiles 60 % larger than All Paintings */
-.wall-grid.big{grid-template-columns:repeat(auto-fill,minmax(272px,1fr))!important}
+.wall-grid.big{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:22px 18px}
 @media(max-width:1000px){.wall-grid.big{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
 @media(max-width:600px){.wall-grid.big{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
 /* Accent green for name, menu and About text */
 :root{--green:#75975e}
-.name,header .name{color:var(--green);font-size:30px}
+.name,header .name{color:var(--green);font-family:"Cormorant Garamond",Garamond,"Times New Roman",serif;font-weight:600;font-size:38px;letter-spacing:0;line-height:1}
 header nav a{color:var(--green)}
 header nav a:hover,header nav a[aria-current=page]{color:var(--green);border-bottom-color:var(--green)}
 .aboutbox p{color:var(--green)}
-@media(max-width:899px){header .name{font-size:24px}}
+@media(max-width:899px){header .name{font-size:30px}}
 .serieshead{margin-top:44px}.serieshead:first-of-type{margin-top:8px}
 @media(prefers-reduced-motion:reduce){.inner{transition:none}}
 @media(max-width:600px){header{padding-top:20px}}

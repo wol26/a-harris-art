@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- A. Harris website · version 2026-12-04-home -->
+<!-- A. Harris website · version 2026-12-04-green -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -137,6 +137,17 @@ footer nav a{font-size:14px;padding:6px 0}
 .aboutbox p{margin:0 0 14px;font-size:16px;line-height:1.7;max-width:60ch}
 .aboutbox p:last-child{margin-bottom:0}
 @media(max-width:700px){.aboutwrap{grid-template-columns:1fr;gap:20px}.aboutimg{max-width:220px}.aboutbox{padding:0}}
+/* Series tiles 60 % larger than All Paintings */
+.wall-grid.big{grid-template-columns:repeat(auto-fill,minmax(272px,1fr))!important}
+@media(max-width:1000px){.wall-grid.big{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+@media(max-width:600px){.wall-grid.big{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+/* Accent green for name, menu and About text */
+:root{--green:#75975e}
+.name,header .name{color:var(--green);font-size:30px}
+header nav a{color:var(--green)}
+header nav a:hover,header nav a[aria-current=page]{color:var(--green);border-bottom-color:var(--green)}
+.aboutbox p{color:var(--green)}
+@media(max-width:899px){header .name{font-size:24px}}
 .serieshead{margin-top:44px}.serieshead:first-of-type{margin-top:8px}
 @media(prefers-reduced-motion:reduce){.inner{transition:none}}
 @media(max-width:600px){header{padding-top:20px}}
@@ -379,7 +390,7 @@ function build(data){
   $('serieslist').innerHTML=groups.length?groups.map(g=>{
     const idx=WORKS.map((w,i)=>[w,i]).filter(([w])=>w.series===g);
     LISTS[g]=idx.map(x=>x[1]);
-    return `<h2 class="serieshead">${esc(g)}</h2><div class="wall-grid">${idx.map(([w,i])=>thumb(w,i,g)).join('')}</div>`;
+    return `<h2 class="serieshead">${esc(g)}</h2><div class="wall-grid big">${idx.map(([w,i])=>thumb(w,i,g)).join('')}</div>`;
   }).join(''):'<p class="empty">No series yet. Fill in the column “series” in the sheet.</p>';
 
   // All Paintings + automatic filters

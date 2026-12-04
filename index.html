@@ -379,7 +379,6 @@ function openLb(i){
   const box=$('lbcard'); box.innerHTML=flipCard(wk);
   $('lbcount').textContent=`${lbi+1} / ${WORKS.length}`;
   lb.classList.add('on'); document.body.style.overflow='hidden';
-  const c=box.firstElementChild; setTimeout(()=>{c.classList.add('flip');c.setAttribute('aria-pressed','true')},250);
   $('lbx').focus();
 }
 function closeLb(){lb.classList.remove('on');document.body.style.overflow='';const t=document.querySelector(`.thumb[data-i="${lbi}"]`);if(t)t.focus()}

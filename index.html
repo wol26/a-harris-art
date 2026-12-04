@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A. Harris</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Test version: content from Google Sheets. Same design as the original site. */
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:light;--bg:#fff;--ink:#1a1a1a;--mute:#707070;--line:#e8e8e8;--tile:#fff;--red:#c0392b;--sans:"Helvetica Neue",Helvetica,Inter,Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--sans);overflow-x:clip}
+a{color:inherit}
+header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:12px 32px;padding:28px max(5vw,16px) 18px;max-width:1240px;margin:0 auto}
+.name{font:500 22px/1.1 var(--sans);text-decoration:none;letter-spacing:.01em}
+nav ul{display:flex;flex-wrap:wrap;gap:4px 22px;list-style:none;margin:0;padding:0}
+nav a{display:inline-block;padding:10px 0;text-decoration:none;color:var(--mute);font-size:15px;border-bottom:1px solid transparent}
+nav a:hover,nav a[aria-current=page]{color:var(--ink);border-bottom-color:var(--ink)}
+a:focus-visible,.card:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+main{max-width:1240px;margin:0 auto;padding:8px max(5vw,16px) 56px}
+section[data-page]{display:none}section[data-page].on{display:block}
+h1,h2{font:500 20px/1.2 var(--sans);margin:28px 0 18px;text-wrap:balance}
+h2{font-size:17px;margin-top:40px}
+.lead{color:var(--mute);max-width:62ch;margin:0 0 24px}
+
+/* Home: images stacked, free scrolling */
+.stream{display:flex;flex-direction:column;align-items:center;gap:clamp(64px,12vh,140px);padding:24px 0 40px}
+.slide{margin:0;width:100%;display:flex;flex-direction:column;align-items:center}
+.slide .wall{width:100%;display:flex;justify-content:center}
+.cap{font-size:14px;color:var(--mute);text-align:center;margin-top:14px;padding:0 8px}
+.cap i,.back i{font-style:italic;color:var(--ink)}
+.slide{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s ease}
+.slide.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.slide{opacity:1;transform:none;transition:none}}
+/* Grid with flip cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:28px 22px}
+.card{perspective:1200px;cursor:pointer;outline:none}
+.inner{position:relative;aspect-ratio:1/1;transition:transform .6s cubic-bezier(.3,.7,.2,1);transform-style:preserve-3d}
+.card.flip .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--tile)}
+.front{display:flex;align-items:center;justify-content:center;padding:8%}
+.front>img,.front>svg{max-width:100%;max-height:100%;width:100%;height:100%;filter:drop-shadow(0 6px 10px rgba(0,0,0,.12))}
+.back{transform:rotateY(180deg);padding:20px;display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--mute);border:1px solid var(--line)}
+.back .price{margin-top:auto;font-size:18px;color:var(--ink);white-space:nowrap}
+.back .ask{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin-top:10px;background:var(--ink);color:var(--bg);text-decoration:none;font-size:14px;border-radius:2px}
+.back .mail{font-size:12px;margin-top:6px;overflow-wrap:anywhere}
+.label{display:flex;justify-content:space-between;gap:10px;margin-top:10px;font-size:14px;color:var(--mute)}
+.label i{font-style:italic;color:var(--ink)}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--red);flex:none;margin-top:6px}
+.sold{color:var(--red)}
+.hint{font-size:13px;color:var(--mute);margin:-8px 0 22px}
+
+/* Lists */
+.list{list-style:none;padding:0;margin:0;max-width:760px}
+.list li{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:16px;padding:12px 0;border-top:1px solid var(--line)}
+.list .y{color:var(--mute);font-variant-numeric:tabular-nums}
+.list i{font-style:italic}
+.contact{max-width:560px}
+.contact p{margin:0 0 10px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;background:var(--ink);color:var(--bg);text-decoration:none;border-radius:2px;margin-top:8px}
+
+footer{border-top:1px solid var(--line);max-width:1240px;margin:0 auto;padding:22px max(5vw,16px) 40px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 30px;font-size:14px;color:var(--mute)}
+footer nav a{font-size:14px;padding:6px 0}
+.note{width:100%;font-size:13px}
+
+/* All Paintings: dense grid, at least 6 per row */
+.wall-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:18px 14px}
+.thumb{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:6px}
+.thumb .t{aspect-ratio:1/1;display:flex;align-items:center;justify-content:center}
+.thumb .t>svg,.thumb .t>img{max-width:100%;max-height:100%;width:100%;height:100%}
+.thumb span{font-size:12px;color:var(--mute);line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.thumb span i{color:var(--ink)}
+.thumb:hover .t{opacity:.85}
+@media(max-width:1000px){.wall-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:10px 8px}}
+@media(max-width:600px){.wall-grid{gap:6px 5px}.thumb span{display:none}}
+.lb{position:fixed;inset:0;background:#fff;display:none;z-index:10;padding:60px max(5vw,16px) 24px;overflow:auto}
+.lb.on{display:flex;flex-direction:column;align-items:center;gap:16px}
+.lb .x{position:absolute;top:8px;right:max(5vw,16px);font:inherit;min-height:44px;min-width:44px;background:none;border:0;cursor:pointer;color:var(--ink);font-size:15px}
+.lb .nav{display:flex;gap:10px;align-items:center;font-size:13px;color:var(--mute)}
+.lb .nav button{font:inherit;font-size:15px;min-height:44px;padding:0 14px;background:none;border:1px solid var(--line);cursor:pointer;color:var(--ink)}
+/* Flip image (home + enlarged view) */
+.fc{display:inline-block;perspective:1800px;cursor:pointer;max-width:100%;outline:none}
+.fc .in{position:relative;display:block;transition:transform .7s cubic-bezier(.3,.7,.2,1);transform-style:preserve-3d}
+.fc.flip .in{transform:rotateY(180deg)}
+.fc .f{display:block;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.fc .f>img,.fc .f>svg{display:block;max-width:100%;max-height:var(--mh,min(78vh,760px));width:auto;height:auto;filter:drop-shadow(0 10px 18px rgba(0,0,0,.12))}
+.fc .b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;transform:rotateY(180deg);background:#fff;border:1px solid var(--line);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:6px;padding:20px;color:var(--mute);font-size:15px;overflow:auto}
+.fc .b i{font-size:clamp(18px,3vw,24px);color:var(--ink)}
+.fc .b .price{font-size:20px;color:var(--ink);margin-top:10px;white-space:nowrap}
+.fc .b .ask{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 28px;margin-top:10px;background:var(--ink);color:#fff;text-decoration:none;font-size:14px;border-radius:2px}
+.fc .b .mail{font-size:12px}
+.fc .b .tap{font-size:12px;margin-top:12px}
+@media(max-width:600px){.lb{padding-top:56px}.lb .fc{--mh:68vh}}
+@media(prefers-reduced-motion:reduce){.inner{transition:none}}
+@media(max-width:600px){header{padding-top:20px}}
+/* Filters above "All Paintings" (built automatically from year/series) */
+.filters{display:flex;flex-wrap:wrap;gap:6px 8px;margin:-6px 0 20px}
+.filters button{font:inherit;font-size:14px;min-height:36px;padding:0 12px;background:none;border:1px solid var(--line);border-radius:18px;color:var(--mute);cursor:pointer}
+.filters button[aria-pressed=true]{border-color:var(--ink);color:var(--ink)}
+.empty{color:var(--mute);font-size:14px}
+.loading{min-height:50vh}
+/* About: portrait, text, photos, then CV */
+.about{max-width:1100px}
+.about .hero{margin:0}
+.about .hero img{display:block;width:100%;height:auto;max-height:80vh;object-fit:cover}
+.intro{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:40px;align-items:center;margin:8px 0 12px}
+.intro .txtcol p.txt:last-child{margin-bottom:0}
+@media(max-width:760px){.intro{grid-template-columns:1fr;gap:20px}}
+.photos:has(>figure:only-child){grid-template-columns:minmax(0,520px)}
+.about figcaption{font-size:13px;color:var(--mute);margin-top:8px}
+.about p.txt{font-size:17px;line-height:1.6;max-width:62ch;margin:0 0 18px}
+.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:18px;margin:28px 0 8px}
+@media(max-width:600px){.photos{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+.photos figure{margin:0}
+.photos img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.ph{width:100%;background:#f1f1f1;color:#9a9a9a;display:flex;align-items:center;justify-content:center;font-size:13px;aspect-ratio:4/5}
+.about .hero .ph{aspect-ratio:3/2}
+.cvhead{margin-top:56px;padding-top:8px;border-top:1px solid var(--line)}
+</style>
+<script src="settings.js"></script>
+</head>
+<body>
+<header>
+  <a class="name" href="#home" id="sitename">A. Harris</a>
+  <nav aria-label="Main"><ul id="nav"></ul></nav>
+</header>
+
+<main id="main" class="loading">
+  <section data-page="home" aria-label="Selected works">
+    <div class="stream" id="track"></div>
+  </section>
+
+  <section data-page="paintings">
+    <h1>Paintings</h1>
+    <p class="hint">Tap a painting to see title, year and price.</p>
+    <div id="series"></div>
+  </section>
+
+  <section data-page="all-paintings">
+    <h1>All Paintings</h1>
+    <div class="filters" id="filters"></div>
+    <div class="wall-grid" id="all"></div>
+  </section>
+
+  <section data-page="exhibitions">
+    <h1>Exhibitions</h1>
+    <ul class="list" id="exh"></ul>
+  </section>
+
+  <section data-page="about">
+    <div class="about">
+      <h1>About</h1>
+      <div id="aboutbody"></div>
+      <h2 class="cvhead" id="cvtitle">CV</h2>
+      <div id="cvlist"></div>
+    </div>
+  </section>
+
+  <section data-page="contact">
+    <h1>Contact</h1>
+    <div class="contact">
+      <p id="kontakttext"></p>
+      <p><strong id="mailtxt"></strong></p>
+      <p id="insta"></p>
+      <a class="btn" id="mailbtn" href="#">Write an email</a>
+    </div>
+  </section>
+</main>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Painting details">
+  <button class="x" id="lbx">Close</button>
+  <div id="lbcard"></div>
+  <div class="nav" id="lbnav"><button data-d="-1">Previous</button><span id="lbcount"></span><button data-d="1">Next</button></div>
+</div>
+
+<footer>
+  <span id="copy"></span>
+  <nav aria-label="Footer"><ul id="nav2"></ul></nav>
+  <span class="note" id="srcnote"></span>
+</footer>
+
+<script>
+{
+// =====================================================================
+// Content comes from Google Sheets (links in settings.js).
+// The data below is only a backup copy, shown if Google can't be reached.
+// =====================================================================
+const FALLBACK = {
+  works: [
+    {file:"musician-and-craftsman.jpg", title:"Musician and Craftsman", year:"", medium:"", size:"", price:"£ 900", sold:"no", homepage:"yes", series:"Recent Works"},
+    {file:"the-heath.jpg",              title:"The Heath",              year:"", medium:"", size:"", price:"$ 450", sold:"no", homepage:"yes", series:"Recent Works"},
+    {file:"the-everyday-butchery.jpg",  title:"The Everyday Butchery",  year:"", medium:"", size:"", price:"£ 870", sold:"no", homepage:"yes", series:"Recent Works"}
+  ],
+  exhibitions: [
+    {year:"2026", title:"Sample exhibition", place:"Gallery name, City"}
+  ],
+  cv: [
+    {section:"Education", year:"2016", text:"Sample entry – replace in the sheet"}
+  ],
+  about: [
+    {type:"image", content:"portrait.jpg", caption:"A. Harris"},
+    {type:"text",  content:"A. Harris paints everyday scenes: workshops, shops and landscapes, in loose, colourful brushwork.\n\nShe often starts with quick sketches on location, by the canal, in cafés or in the workshops she later paints.", caption:""},
+    {type:"image", content:"sketching-outdoors.jpg", caption:"Sketching on location"}
+  ],
+  settings: [
+    {field:"name", value:"A. Harris"},
+    {field:"email", value:"studio@aharris.de"},
+    {field:"instagram", value:"@a.harris.studio"},
+    {field:"contact_text", value:"For enquiries about available works, commissions or studio visits:"}
+  ]
+};
+const PAGES = [["paintings","Paintings"],["all-paintings","All Paintings"],["exhibitions","Exhibitions"],["about","About"],["contact","Contact"]];
+
+// ---------- Helpers ----------
+const $ = id => document.getElementById(id);
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+const yes = v => /^(ja|yes|y|x|true|1|✓|✔)$/i.test(String(v||"").trim());
+const norm = h => String(h||"").trim().toLowerCase().replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue").replace(/ß/g,"ss").replace(/\s+/g,"_");
+
+// Read CSV (handles commas and line breaks inside quotes)
+function parseCSV(txt){
+  const rows=[]; let row=[], f="", q=false;
+  for(let i=0;i<txt.length;i++){
+    const c=txt[i];
+    if(q){ if(c=='"'){ if(txt[i+1]=='"'){f+='"';i++} else q=false } else f+=c }
+    else if(c=='"') q=true;
+    else if(c==','){ row.push(f); f="" }
+    else if(c=='\n'||c=='\r'){ if(c=='\r'&&txt[i+1]=='\n')i++; row.push(f); rows.push(row); row=[]; f="" }
+    else f+=c;
+  }
+  if(f!==""||row.length){ row.push(f); rows.push(row) }
+  const head=(rows.shift()||[]).map(norm);
+  return rows.filter(r=>r.some(x=>String(x).trim()!=="")).map(r=>Object.fromEntries(head.map((h,i)=>[h,(r[i]??"").trim()])));
+}
+async function load(key){
+  const url=(window.SHEETS||{})[key];
+  if(!url) return {rows:FALLBACK[key], live:false};
+  try{
+    const ctl=new AbortController(); const t=setTimeout(()=>ctl.abort(),7000);
+    const r=await fetch(url,{signal:ctl.signal,cache:"no-store"}); clearTimeout(t);
+    if(!r.ok) throw 0;
+    const rows=parseCSV(await r.text());
+    return rows.length?{rows,live:true}:{rows:FALLBACK[key],live:false};
+  }catch(e){ return {rows:FALLBACK[key], live:false} }
+}
+
+// ---------- Prepare works ----------
+const emb=src=>(window.IMGMAP||{})[src]||src; // embedded images (single-file version only)
+let WORKS=[], S={}, EMAIL="";
+function toWork(r){
+  const d=r.file||r.image||"";
+  return {
+    bild: d ? emb(/^https?:\/\//i.test(d)||d.startsWith("images/") ? d : "images/"+d) : "",
+    title: r.title||"", year: r.year||"", medium: r.medium||"",
+    size: r.size||"", price: r.price||"", sold: yes(r.sold),
+    home: r.homepage===undefined||r.homepage===""?null:yes(r.homepage), series: r.series||""
+  };
+}
+const mailto=wk=>`mailto:${EMAIL}?subject=${encodeURIComponent("Enquiry: "+wk.title+(wk.year?" ("+wk.year+")":""))}`;
+function pic(wk){return wk.bild?`<img src="${esc(wk.bild)}" alt="${esc(wk.title)}" loading="lazy" decoding="async" style="object-fit:contain">`:`<div style="aspect-ratio:4/5;width:100%;background:#f2f2f2"></div>`}
+function facts(wk){return [wk.year,wk.medium,wk.size].filter(Boolean)}
+function backInfo(wk){
+  return `<i>${esc(wk.title)}</i>`+facts(wk).map(v=>`<span>${esc(v)}</span>`).join('')+
+    (wk.sold?`<span class="price sold">Sold</span>`:(wk.price?`<span class="price">${esc(wk.price)}</span>`:'')+(EMAIL?`<a class="ask" href="${esc(mailto(wk))}">Enquire</a><span class="mail">${esc(EMAIL)}</span>`:''))+
+    `<span class="tap">Tap to turn back</span>`;
+}
+function flipCard(wk){
+  return `<div class="fc" role="button" tabindex="0" aria-pressed="false" aria-label="${esc(wk.title)}, tap for details"><div class="in"><div class="f">${pic(wk)}</div><div class="b">${backInfo(wk)}</div></div></div>`;
+}
+function card(wk){
+  return `<div class="card" role="button" tabindex="0" aria-pressed="false" aria-label="${esc(wk.title)}, show details">
+    <div class="inner">
+      <div class="face front">${pic(wk)}</div>
+      <div class="face back">
+        <i>${esc(wk.title)}</i>
+        ${facts(wk).map(v=>`<span>${esc(v)}</span>`).join('')}
+        ${wk.sold?`<span class="price sold">Sold</span>`:`${wk.price?`<span class="price">${esc(wk.price)}</span>`:''}
+        ${EMAIL?`<a class="ask" href="${esc(mailto(wk))}">Enquire</a><span class="mail">${esc(EMAIL)}</span>`:''}`}
+      </div>
+    </div>
+    <div class="label"><span><i>${esc(wk.title)}</i>${wk.year?', '+esc(wk.year):''}</span>${wk.sold?'<span class="dot" title="Sold" aria-label="Sold"></span>':''}</div>
+  </div>`;
+}
+
+// ---------- Build pages ----------
+function renderAll(filter){
+  const list=WORKS.map((wk,i)=>[wk,i]).filter(([wk])=>!filter||wk.year===filter||wk.series===filter);
+  $('all').innerHTML=list.length?list.map(([wk,i])=>`<button class="thumb" data-i="${i}" aria-label="${esc(wk.title)}"><div class="t">${pic(wk)}</div><span><i>${esc(wk.title)}</i>${wk.year?', '+esc(wk.year):''}</span></button>`).join(''):'<p class="empty">No works yet.</p>';
+}
+function build(data){
+  WORKS=data.works.map(toWork).filter(w=>w.title||w.bild);
+  S=Object.fromEntries(data.settings.map(r=>[norm(r.field),r.value||""]));
+  EMAIL=S.email||"";
+  const name=S.name||"A. Harris";
+  document.title=name; $('sitename').textContent=name;
+  $('copy').textContent=`© ${new Date().getFullYear()} ${name}. All rights reserved.`;
+
+  const navHtml=PAGES.map(([id,l])=>`<li><a href="#${id}" data-id="${id}">${l}</a></li>`).join('');
+  $('nav').innerHTML=navHtml; $('nav2').innerHTML=navHtml;
+
+  // Home page: column "homepage" = yes; if the column is empty everywhere → show all
+  const anyMarked=WORKS.some(w=>w.home!==null);
+  const home=WORKS.filter(w=>anyMarked?w.home:true);
+  $('track').innerHTML=home.map(wk=>`<figure class="slide"><div class="wall">${flipCard(wk)}</div>
+    <figcaption class="cap"><i>${esc(wk.title)}</i>${[wk.size,wk.medium.toLowerCase(),wk.year].filter(Boolean).map(v=>', '+esc(v)).join('')}</figcaption></figure>`).join('')||'<p class="empty">No works yet.</p>';
+
+  // Paintings: grouped by series
+  const groups=[...new Set(WORKS.map(w=>w.series||"Works"))];
+  $('series').innerHTML=groups.map(g=>`<h2>${esc(g)}</h2><div class="grid">${WORKS.filter(w=>(w.series||"Works")===g).map(card).join('')}</div>`).join('');
+
+  // All Paintings + automatic filters
+  const years=[...new Set(WORKS.map(w=>w.year).filter(Boolean))];
+  const ser=[...new Set(WORKS.map(w=>w.series).filter(Boolean))];
+  const chips=[...(years.length>1?years:[]),...(ser.length>1?ser:[])];
+  $('filters').innerHTML=chips.length?[`<button data-f="" aria-pressed="true">All</button>`,...chips.map(c=>`<button data-f="${esc(c)}" aria-pressed="false">${esc(c)}</button>`)].join(''):'';
+  renderAll('');
+
+  // Exhibitions
+  $('exh').innerHTML=data.exhibitions.map(e=>`<li><span class="y">${esc(e.year)}</span><span><i>${esc(e.title)}</i>${e.place?'<br>'+esc(e.place):''}</span></li>`).join('');
+
+  // About: first image large, then text; further images in a grid (order as in the sheet)
+  const img=(d,cap)=>{const src=d?emb(/^https?:\/\//i.test(d)||d.startsWith("images/")?d:"images/"+d):"";
+    return src?`<img src="${esc(src)}" alt="${esc(cap)}" loading="lazy" onerror="this.outerHTML='<div class=&quot;ph&quot;>Image not found</div>'">`:`<div class="ph">Photo</div>`};
+  let html="", heroDone=false, grid=[], intro=null;
+  const closeIntro=()=>{if(intro!==null){html+=`<div class="intro">${intro.fig}<div class="txtcol">${intro.txt}</div></div>`;intro=null}};
+  const flush=()=>{closeIntro();if(grid.length){html+=`<div class="photos">${grid.join('')}</div>`;grid=[]}};
+  for(const r of data.about){
+    const art=String(r.type||"").toLowerCase(), inhalt=r.content||"", cap=r.caption||"";
+    if(art==="image"||art==="photo"){
+      const fig=`<figure>${img(inhalt,cap)}${cap?`<figcaption>${esc(cap)}</figcaption>`:''}</figure>`;
+      if(!heroDone){heroDone=true;intro={fig:fig.replace('<figure>','<figure class="hero">'),txt:""}}
+      else{closeIntro();grid.push(fig)}
+    } else if(inhalt){
+      const paras=inhalt.split(/\n\s*\n/).map(t=>`<p class="txt">${esc(t)}</p>`).join('');
+      if(intro!==null&&!grid.length) intro.txt+=paras; else {flush(); html+=paras}
+    }
+  }
+  flush();
+  if(!data.about.length&&S.bio) html=`<p class="txt">${esc(S.bio)}</p>`;
+  $('aboutbody').innerHTML=html;
+  // CV: grouped by section
+  const areas=[...new Set(data.cv.map(r=>r.section||""))];
+  $('cvtitle').hidden=!data.cv.length;
+  $('cvlist').innerHTML=areas.map(a=>`<h2>${esc(a)}</h2><ul class="list">${data.cv.filter(r=>(r.section||"")===a).map(r=>`<li><span class="y">${esc(r.year)}</span><span>${esc(r.text)}</span></li>`).join('')}</ul>`).join('');
+
+  // Contact
+  $('kontakttext').textContent=S.contact_text||"";
+  $('mailtxt').textContent=EMAIL;
+  $('mailbtn').href="mailto:"+EMAIL; $('mailbtn').hidden=!EMAIL;
+  const ig=(S.instagram||"").replace(/^@/,"");
+  $('insta').innerHTML=ig?`Instagram: <a href="https://www.instagram.com/${encodeURIComponent(ig)}/" rel="noopener">@${esc(ig)}</a>`:'';
+
+  // Fade in on scroll
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+  document.querySelectorAll('.slide').forEach(el=>io.observe(el));
+}
+
+// ---------- Interaction ----------
+function toggle(c){const f=c.classList.toggle('flip');c.setAttribute('aria-pressed',f)}
+document.addEventListener('click',e=>{
+  if(e.target.closest('.back a, .b a'))return;
+  const c=e.target.closest('.card, .fc'); if(c)toggle(c);
+});
+document.addEventListener('keydown',e=>{
+  const c=e.target.closest&&e.target.closest('.card, .fc');
+  if(c&&e.target===c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();toggle(c)}
+});
+$('filters').addEventListener('click',e=>{
+  const b=e.target.closest('[data-f]'); if(!b)return;
+  $('filters').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  renderAll(b.dataset.f);
+});
+
+const lb=$('lb'); let lbi=0;
+function openLb(i){
+  lbi=(i+WORKS.length)%WORKS.length; const wk=WORKS[lbi];
+  const box=$('lbcard'); box.innerHTML=flipCard(wk);
+  $('lbcount').textContent=`${lbi+1} / ${WORKS.length}`;
+  lb.classList.add('on'); document.body.style.overflow='hidden';
+  const c=box.firstElementChild; setTimeout(()=>{c.classList.add('flip');c.setAttribute('aria-pressed','true')},250);
+  $('lbx').focus();
+}
+function closeLb(){lb.classList.remove('on');document.body.style.overflow='';const t=document.querySelector(`.thumb[data-i="${lbi}"]`);if(t)t.focus()}
+$('all').addEventListener('click',e=>{const t=e.target.closest('.thumb');if(t)openLb(+t.dataset.i)});
+$('lbx').addEventListener('click',closeLb);
+lb.addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(b)openLb(lbi+ +b.dataset.d);else if(e.target===lb)closeLb()});
+document.addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')closeLb();if(e.key==='ArrowRight')openLb(lbi+1);if(e.key==='ArrowLeft')openLb(lbi-1)});
+
+function route(){
+  const ids=['home',...PAGES.map(p=>p[0])];
+  const h=location.hash.slice(1); const id=ids.includes(h)?h:'home';
+  document.querySelectorAll('section[data-page]').forEach(s=>s.classList.toggle('on',s.dataset.page===id));
+  document.querySelectorAll('nav a[data-id]').forEach(a=>{if(a.dataset.id===id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  if(lb.classList.contains('on'))closeLb();
+  document.querySelectorAll('.card.flip, .fc.flip').forEach(c=>{c.classList.remove('flip');c.setAttribute('aria-pressed','false')});
+  window.scrollTo(0,0);
+}
+addEventListener('hashchange',route);
+
+// ---------- Start: load all sheets at once ----------
+(async()=>{
+  const keys=["works","exhibitions","cv","about","settings"];
+  const res=await Promise.all(keys.map(load));
+  const data=Object.fromEntries(keys.map((k,i)=>[k,res[i].rows]));
+  build(data); route(); $('main').classList.remove('loading');
+  const live=res.filter(r=>r.live).length;
+  $('srcnote').textContent=live===keys.length?"":live?"Some content shown from the built-in copy.":"Showing built-in sample content (Google Sheet not connected yet).";
+})();
+}
+</script>
+</body>
+</html>

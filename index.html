@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- A. Harris website · version 2026-12-05-v1-live5-TEST -->
+<!-- A. Harris website · version 2026-12-05-v1-live6-TEST -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -253,6 +253,15 @@ header nav a:hover,header nav a[aria-current=page]{color:var(--green);border-bot
   .hero .cue{right:10px;bottom:6px;color:rgba(255,255,255,.9);text-shadow:0 1px 10px rgba(0,0,0,.35)}
 }
 @media(prefers-reduced-motion:reduce){.hero img{transition:none}.hero .cue{animation:none}}
+/* Phone series: show the whole painting (no cropping); white background, series name above the pictures */
+@media(max-width:899px){
+  .strack{align-items:flex-start}
+  .sslide{background:#fff;height:auto;display:flex;flex-direction:column;align-items:center}
+  .sslide img{position:static;width:100%;height:auto;max-height:66vh;object-fit:contain;padding:0}
+  .scount{position:static!important;align-self:flex-end;padding:6px max(5vw,16px) 0}
+  .sname{position:static!important;display:block;padding:14px max(5vw,16px) 12px;color:var(--ink)!important;text-shadow:none!important;font-size:22px!important}
+  .scount{color:var(--mute)!important;text-shadow:none!important}
+}
 /* Only the name uses Cormorant; no page title above the series list; series names in the normal font */
 section[data-page=series] h1{display:none}
 h2.serieshead{font-size:19px;font-weight:500;margin-top:44px;margin-bottom:16px}

@@ -1,0 +1,306 @@
+# Pages CMS configuration – which forms and fields appear at app.pagescms.org
+media:
+  input: images
+  output: /images
+  categories: [image]
+  rename: safe
+
+content:
+  - name: paintings
+    label: Paintings
+    icon: Image01
+    type: file
+    path: _data/paintings.yml
+    list:
+      collapsible:
+        collapsed: true
+        summary: "{title} · {series}"
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: image
+        label: Image
+        type: image
+        required: true
+        description: "JPG, ideally about 1600 px on the long side, without location data."
+      - name: year
+        label: Year
+        type: string
+      - name: medium
+        label: Medium
+        type: string
+        description: "e.g. Acrylic on Canvas"
+      - name: size
+        label: Size
+        type: string
+        description: "e.g. 20x16in"
+      - name: price
+        label: Price
+        type: string
+        description: "e.g. £ 450 – leave empty to show no price"
+      - name: sold
+        label: Sold
+        type: boolean
+        default: false
+      - name: home
+        label: Show on home page
+        type: boolean
+        default: true
+      - name: series
+        label: Series
+        type: reference
+        options:
+          collection: series
+          value: "{fields.name}"
+          label: "{fields.name}"
+      - name: alt
+        label: Image description (optional)
+        type: string
+        description: "For Google and screen readers. Empty = “Title – painting by A. Harris”."
+
+  - name: series
+    label: Series
+    icon: Folder01
+    type: collection
+    path: _data/series
+    filename: "{primary}.yml"
+    view:
+      fields: [name, order]
+      primary: name
+      default: { sort: order, order: asc }
+    fields:
+      - name: name
+        label: Name
+        type: string
+        required: true
+      - name: order
+        label: Order on the Series page
+        type: number
+        description: "1 = first"
+
+  - name: about
+    label: About
+    icon: UserCircle
+    type: file
+    path: _data/about.yml
+    fields:
+      - name: image
+        label: Photo
+        type: image
+      - name: caption
+        label: Photo caption
+        type: string
+      - name: text
+        label: Text
+        type: text
+        description: "Leave an empty line between paragraphs."
+
+  - name: settings
+    label: Settings
+    icon: Settings01
+    type: file
+    path: _data/settings.yml
+    fields:
+      - name: name
+        label: Name (top left)
+        type: string
+      - name: tagline
+        label: Line under the name
+        type: string
+        description: "Optional, small line under the name. Empty = no line."
+      - name: email
+        label: Email
+        type: string
+        description: "Empty = Enquire button and email address are hidden."
+      - name: instagram
+        label: Instagram
+        type: string
+        description: "e.g. @aharris.art"
+      - name: contact_text
+        label: Contact page text
+        type: text
+        description: "First line on the Contact page. More texts for the Contact page are under Texts."
+      - name: form_key
+        label: Web3Forms key
+        type: string
+        description: "From web3forms.com. Empty = the form opens the visitor's email app instead."
+      - name: site_url
+        label: Web address
+        type: string
+        description: "The full address of the website, e.g. https://www.aharris.co.uk/ – used for link previews. Change it when the own domain is live."
+      - name: favicon
+        label: Favicon (small icon in the browser tab)
+        type: image
+        description: "Square image, about 180 × 180 px, PNG or JPG."
+      - name: share_image
+        label: Link preview image (WhatsApp, iMessage …)
+        type: image
+        description: "1200 × 630 px JPG. Keep the important part in the middle – WhatsApp shows a square crop. Messengers keep old previews for a while."
+      - name: enquiry_text
+        label: Enquiry message
+        type: text
+        description: "Pre-filled text in the enquiry form. {title} and {year} are filled in automatically."
+
+  - name: texts
+    label: Texts
+    icon: TextFont
+    type: file
+    path: _data/texts.yml
+    fields:
+      - name: site
+        label: "Website"
+        type: object
+        fields:
+          - name: description
+            label: "Description for Google and link previews"
+            type: text
+      - name: menu
+        label: "Menu and page titles"
+        type: object
+        fields:
+          - name: home
+            label: "Home"
+            type: string
+          - name: all
+            label: "All Paintings"
+            type: string
+          - name: series
+            label: "Series"
+            type: string
+          - name: about
+            label: "About"
+            type: string
+          - name: contact
+            label: "Contact"
+            type: string
+      - name: home_end
+        label: "End of the home page"
+        type: object
+        description: "Short invitation after the last painting. Leave heading and text empty to hide it."
+        fields:
+          - name: heading
+            label: "Heading"
+            type: string
+          - name: text
+            label: "Text"
+            type: text
+          - name: button
+            label: "Button (opens the Contact page; empty = no button)"
+            type: string
+      - name: paintings
+        label: "Paintings"
+        type: object
+        fields:
+          - name: hint
+            label: "Hint above All Paintings (empty = none)"
+            type: string
+          - name: filter_all
+            label: "Filter button “All”"
+            type: string
+          - name: filter_available
+            label: "Filter button “Available”"
+            type: string
+          - name: filter_all_years
+            label: "Year filter “All years”"
+            type: string
+          - name: swipe_hint
+            label: "Swipe hint on phones (Series)"
+            type: string
+          - name: sold
+            label: "Label for sold paintings"
+            type: string
+          - name: commission
+            label: "Label for sold commissions"
+            type: string
+          - name: enquire
+            label: "Enquire link"
+            type: string
+          - name: previous
+            label: "Button “Previous”"
+            type: string
+          - name: next
+            label: "Button “Next”"
+            type: string
+          - name: close
+            label: "Button “Close”"
+            type: string
+      - name: contact
+        label: "Contact page"
+        type: object
+        fields:
+          - name: heading
+            label: "Page heading"
+            type: string
+          - name: extra
+            label: "Extra text at the bottom (e.g. commissions, framing, shipping; empty = none)"
+            type: text
+          - name: button
+            label: "Message button"
+            type: string
+          - name: instagram
+            label: "Text after the Instagram name"
+            type: string
+      - name: form
+        label: "Enquiry form"
+        type: object
+        fields:
+          - name: title
+            label: "Form title (before the painting title)"
+            type: string
+          - name: your_name
+            label: "Label “Your name”"
+            type: string
+          - name: your_email
+            label: "Label “Your email”"
+            type: string
+          - name: message
+            label: "Label “Message”"
+            type: string
+          - name: send
+            label: "Send button"
+            type: string
+          - name: note
+            label: "Note under the form (empty = none)"
+            type: text
+          - name: or_write
+            label: "Text before the email address"
+            type: string
+          - name: copy
+            label: "Button “Copy address”"
+            type: string
+          - name: copied
+            label: "After copying"
+            type: string
+          - name: missing
+            label: "Error: fields missing"
+            type: text
+          - name: sending
+            label: "While sending"
+            type: string
+          - name: mail_app
+            label: "When the email app opens"
+            type: text
+          - name: thanks
+            label: "After sending"
+            type: string
+          - name: thanks_sub
+            label: "After sending, second line"
+            type: string
+          - name: error
+            label: "Error when sending"
+            type: string
+          - name: please_write
+            label: "Error, before the email address"
+            type: string
+      - name: footer
+        label: "Footer"
+        type: object
+        fields:
+          - name: copyright
+            label: "After “© year name.”"
+            type: string
+          - name: text
+            label: "Footer line: privacy, cookies (empty = none)"
+            type: text

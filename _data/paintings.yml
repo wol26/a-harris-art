@@ -1,0 +1,266 @@
+# All paintings, in the order shown on the website.
+# Edit in Pages CMS, or here by hand: change only the text after the colon, keep the quotes.
+
+- title: "Stringed Instruments"
+  image: "/images/Stringed Instruments  Large.jpeg"
+  year: "2026"
+  medium: "Acrylic on Canvas"
+  size: "20x16in"
+  price: "£ 500"
+  sold: false
+  home: true
+  series: "Recent Works"
+  alt: ""
+
+- title: "W. Martyn's"
+  image: "/images/W. Martyn's Large.jpeg"
+  year: "2026"
+  medium: "Acrylic on Canvas"
+  size: "20x16in"
+  price: "£ 500"
+  sold: false
+  home: true
+  series: "Recent Works"
+  alt: ""
+
+- title: "Norfolk Docks"
+  image: "/images/Norfolk Docks  Large.jpeg"
+  year: "2025"
+  medium: "Acrylic on Canvas Board"
+  size: "12x12in"
+  price: "£ 200"
+  sold: false
+  home: true
+  series: "Au Plein Air"
+  alt: ""
+
+- title: "Good Company"
+  image: "/images/Good Company Large.jpeg"
+  year: "2026"
+  medium: "Acrylic on Cardboard"
+  size: "10x12in"
+  price: ""
+  sold: true
+  home: true
+  series: "Commissions"
+  alt: ""
+
+- title: "Greece: The Boats"
+  image: "/images/The Boats Large.jpeg"
+  year: "2026"
+  medium: "Acrylic on Canvas Board"
+  size: "7x5in"
+  price: "£ 150"
+  sold: false
+  home: true
+  series: "Au Plein Air"
+  alt: ""
+
+- title: "Greece: Morning Light"
+  image: "/images/Greece Morning Light Large.jpeg"
+  year: "2026"
+  medium: "Acrylic on Canvas Board"
+  size: "7x5in"
+  price: "£ 151"
+  sold: false
+  home: true
+  series: "Au Plein Air"
+  alt: ""
+
+- title: "Greece: Sail Boats"
+  image: "/images/Sail Boats Large.jpeg"
+  year: "2026"
+  medium: "Acrylic on Canvas Board"
+  size: "7x5in"
+  price: "£ 152"
+  sold: false
+  home: true
+  series: "Au Plein Air"
+  alt: ""
+
+- title: "Greece: The Lighthouse"
+  image: "/images/The Lighthouse Large.jpeg"
+  year: "2026"
+  medium: "Acrylic on Canvas Board"
+  size: "7x5in"
+  price: "£ 153"
+  sold: false
+  home: true
+  series: "Au Plein Air"
+  alt: ""
+
+- title: "Biarritz: Surf Lessons"
+  image: "/images/Surf Lessons Large.jpeg"
+  year: "2026"
+  medium: "Acrylic on Canvas Board"
+  size: "7x5in"
+  price: "£ 150"
+  sold: false
+  home: true
+  series: "Au Plein Air"
+  alt: ""
+
+- title: "London: Wisteria Season"
+  image: "/images/Wisteria Season Large.jpeg"
+  year: "2026"
+  medium: "Acrylic on Canvas Board"
+  size: "7x5in"
+  price: "£ 150"
+  sold: false
+  home: true
+  series: "Au Plein Air"
+  alt: ""
+
+- title: "Roma"
+  image: "/images/Roma Large.jpeg"
+  year: "2026"
+  medium: "Acrylic on Canvas Board"
+  size: "7x5in"
+  price: ""
+  sold: true
+  home: true
+  series: "Commissions"
+  alt: ""
+
+- title: "Mimmo"
+  image: "/images/Mimmo Large.jpeg"
+  year: "2026"
+  medium: "Acrylic on Canvas"
+  size: "24x32in"
+  price: ""
+  sold: true
+  home: true
+  series: "Commissions"
+  alt: ""
+
+- title: "At The Coffee Shop"
+  image: "/images/At The Coffee Shopjpg Large.jpeg"
+  year: "2025"
+  medium: "Acrylic on Canvas"
+  size: "16x20in"
+  price: ""
+  sold: true
+  home: true
+  series: "Commissions"
+  alt: ""
+
+- title: "Cuivre"
+  image: "/images/Cuivre Large.jpeg"
+  year: "2024"
+  medium: "Acrylic on Canvas Board"
+  size: ""
+  price: ""
+  sold: true
+  home: true
+  series: "Commissions"
+  alt: ""
+
+- title: "Lake Geneva"
+  image: "/images/Lake Geneva Large.jpeg"
+  year: "2024"
+  medium: "Acrylic on Canvas"
+  size: "20x16in"
+  price: ""
+  sold: false
+  home: true
+  series: "Au Plein Air"
+  alt: ""
+
+- title: "Paris"
+  image: "/images/Paris Large.jpeg"
+  year: "2024"
+  medium: "Acrylic on Canvas"
+  size: "4x12in"
+  price: ""
+  sold: false
+  home: true
+  series: "Au Plein Air"
+  alt: ""
+
+- title: "Raphy"
+  image: "/images/Raphy Large.jpeg"
+  year: "2023"
+  medium: "Acrylic on Canvas"
+  size: "10x12in"
+  price: ""
+  sold: true
+  home: true
+  series: "Commissions"
+  alt: ""
+
+- title: "Angkor Wat"
+  image: "/images/Angkor Watt.jpeg"
+  year: "2023"
+  medium: "Acrylic on Canvas"
+  size: "60x40in"
+  price: ""
+  sold: true
+  home: true
+  series: "Commissions"
+  alt: ""
+
+- title: "Man and His Dog 2"
+  image: "/images/A Man and his Dog 2 Large.jpeg"
+  year: "2022"
+  medium: "Watercolor on paper"
+  size: ""
+  price: ""
+  sold: true
+  home: true
+  series: "Commissions"
+  alt: ""
+
+- title: "Man and His Dog 1"
+  image: "/images/Man and His Dog 1 Large.jpeg"
+  year: "2022"
+  medium: "Watercolor on paper"
+  size: ""
+  price: ""
+  sold: true
+  home: true
+  series: "Commissions"
+  alt: ""
+
+- title: "Colorado in the Snow"
+  image: "/images/Colorado in the Snow Large.jpeg"
+  year: "2022"
+  medium: "Acrylic on Canvas"
+  size: ""
+  price: ""
+  sold: true
+  home: true
+  series: "Older Work"
+  alt: ""
+
+- title: "The Oasis"
+  image: "/images/The Oasis Large.jpeg"
+  year: "2022"
+  medium: "Acrylic on Canvas"
+  size: ""
+  price: ""
+  sold: true
+  home: true
+  series: "Older Work"
+  alt: ""
+
+- title: "Washington DC 1"
+  image: "/images/Washington DC_Georgetown Large.jpeg"
+  year: "2022"
+  medium: "Acrylic on Canvas Board"
+  size: ""
+  price: ""
+  sold: true
+  home: true
+  series: "Older Work"
+  alt: ""
+
+- title: "Washington DC 2"
+  image: "/images/Washington DC_Georgetown 2 Large.jpeg"
+  year: "2022"
+  medium: "Acrylic on Canvas Board"
+  size: ""
+  price: ""
+  sold: true
+  home: true
+  series: "Older Work"
+  alt: ""

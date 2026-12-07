@@ -192,3 +192,83 @@
   sold: true
   home: true
   series: Older Work
+- title: "London: The Heath "
+  image: /images/img-8565-2-large.jpeg
+  year: "2026"
+  medium: Acrylic on Canvas
+  size: "10x14in "
+  price: £200
+  sold: false
+  home: false
+  series: Au Plein Air
+- title: "Male Portrait "
+  image: /images/img-8566-2-large.jpeg
+  year: "2026"
+  medium: Acrylic on Paper
+  price: £100
+  sold: false
+  home: false
+  series: "Life Drawing "
+- title: "Male Long Pose "
+  image: /images/img-8567-2-large.jpeg
+  year: "2026"
+  medium: Oil on Board
+  size: 9x7in
+  price: £200
+  sold: false
+  home: false
+  series: "Life Drawing "
+- title: Standing Male Nude
+  image: /images/img-8569-2-large.jpeg
+  year: "2026"
+  medium: Oil on Board
+  size: 7x9in
+  price: £200
+  sold: false
+  home: false
+  series: "Life Drawing "
+- title: Seated Male Nude
+  image: /images/img-8570-2-large.jpeg
+  year: "2026"
+  medium: Oil on Board
+  size: 7x9in
+  price: £150
+  sold: false
+  home: false
+  series: "Life Drawing "
+- title: "Paris: At the Market"
+  image: /images/img-8571-2-large.jpeg
+  year: "2025"
+  medium: Acrylic on Tile
+  size: 7x12in
+  price: £150
+  sold: false
+  home: false
+  series: Au Plein Air
+- title: Two Female Nudes
+  image: /images/img-8572-2-large.jpeg
+  year: "2025"
+  medium: Acrylic on Cardboard
+  size: 12x18.5in
+  price: £200
+  sold: false
+  home: false
+  series: "Life Drawing "
+- title: "Seated Woman "
+  image: /images/img-8573-2-large.jpeg
+  year: "2025"
+  medium: Acrylic on Cardboard
+  size: 13.x10in
+  price: £150
+  sold: false
+  home: false
+  series: "Life Drawing "
+- title: Seated Long Pose
+  image: /images/img-8574-2-large.jpeg
+  year: "2026"
+  medium: "Acrylic on Tile "
+  size: 8x12in
+  price: £200
+  sold: false
+  home: false
+  series: "Life Drawing "

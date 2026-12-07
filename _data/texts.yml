@@ -1,50 +1,54 @@
-# All fixed texts on the website. Edit in Pages CMS (Texts) or here; keep the quotes.
 site:
-  description: "Paintings by A. Harris: landscapes, portraits and everyday scenes in loose, colourful brushwork. Original works available on enquiry."
+  description: >-
+    Paintings by A. Harris: landscapes, portraits and everyday scenes in loose,
+    colourful brushwork. Original works available on enquiry.
 menu:
-  home: "Home"
-  all: "All Paintings"
-  series: "Series"
-  about: "About"
-  contact: "Contact"
+  home: Home
+  all: Portfolio
+  series: Series
+  about: About
+  contact: Contact
 home_end:
-  heading: "Interested in a painting?"
-  text: "Original paintings are available directly from the artist. Commissions are welcome."
-  button: "Get in touch"
+  heading: Interested in a painting?
+  text: >-
+    Original paintings are available directly from the artist. Commissions are
+    welcome.
+  button: Get in touch
 paintings:
-  hint: "Tap a painting to enlarge it."
-  filter_all: "All"
-  filter_available: "Available"
-  filter_all_years: "All years"
-  swipe_hint: "Swipe for more →"
-  sold: "Sold"
-  commission: "Commission"
-  enquire: "Enquire"
-  previous: "Previous"
-  next: "Next"
-  close: "Close"
+  hint: Tap a painting to enlarge it.
+  filter_all: All
+  filter_available: Available
+  filter_all_years: All years
+  swipe_hint: Swipe for more →
+  sold: Sold
+  commission: Commission
+  enquire: Enquire
+  previous: Previous
+  next: Next
+  close: Close
 contact:
-  heading: "Get in touch"
-  extra: ""
-  button: "Send a message"
-  instagram: "on Instagram"
+  heading: Get in touch
+  button: Send a message
+  instagram: on Instagram
 form:
-  title: "Enquire about"
-  your_name: "Your name"
-  your_email: "Your email"
-  message: "Message"
-  send: "Send"
-  note: "Your message goes straight to A. Harris and is only used to reply to you."
+  title: Enquire about
+  your_name: Your name
+  your_email: Your email
+  message: Message
+  send: Send
+  note: Your message goes straight to A. Harris and is only used to reply to you.
   or_write: "Or write directly:"
-  copy: "Copy address"
-  copied: "Copied ✓"
-  missing: "Please fill in your name, a valid email address and a message."
-  sending: "Sending …"
-  mail_app: "Your email app should open now with the message ready to send."
-  thanks: "Thank you – your message has been sent."
-  thanks_sub: "You will get a reply by email."
-  error: "Sorry, the message could not be sent."
-  please_write: "Please write to"
+  copy: Copy address
+  copied: Copied ✓
+  missing: Please fill in your name, a valid email address and a message.
+  sending: Sending …
+  mail_app: Your email app should open now with the message ready to send.
+  thanks: Thank you – your message has been sent.
+  thanks_sub: You will get a reply by email.
+  error: Sorry, the message could not be sent.
+  please_write: Please write to
 footer:
-  copyright: "All rights reserved."
-  text: "No cookies, no tracking. Messages sent through this site are only used to reply."
+  copyright: All rights reserved.
+  text: >-
+    No cookies, no tracking. Messages sent through this site are only used to
+    reply.

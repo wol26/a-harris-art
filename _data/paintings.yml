@@ -176,7 +176,7 @@
   year: "2022"
   medium: Acrylic on Canvas
   sold: true
-  home: true
+  home: false
   series: Older Work
 - title: Washington DC 1
   image: /images/Washington DC_Georgetown Large.jpeg

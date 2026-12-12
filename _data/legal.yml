@@ -1,33 +1,54 @@
-# Legal & Privacy page (link at the very bottom of the website). Edit in Pages CMS → Legal & Privacy.
-# DRAFT – fill in the [brackets] and have it checked before selling.
-# show: false = no link and no page on the website (the text stays here as a template).
-show: false
-link: "Legal & Privacy"
-heading: "Legal & Privacy"
-owner_heading: "Who runs this website"
+show: true
+link: Legal & Privacy
+heading: Legal & Privacy
+owner_heading: Who runs this website
 owner: |
   [Full name], trading as A. Harris
   [Street and number]
   [Postcode] London
   United Kingdom
   Email: [email address]
-privacy_heading: "Privacy"
-privacy: |
-  This website is run by [Full name]. I am responsible for any personal information you share through it.
+privacy_heading: Privacy
+privacy: >
+  This website is run by [Full name]. I am responsible for any personal
+  information you share through it.
 
-  **What I collect.** Only what you send me: your name, email address and message when you use the enquiry form or write to me. I use it to answer you and, if you buy a painting, to arrange the sale and delivery.
 
-  **Why I may use it.** To reply to your request before a possible purchase, to carry out a sale, and because I have a legitimate interest in answering enquiries about my work.
+  **What I collect.** Only what you send me: your name, email address and
+  message when you use the enquiry form or write to me. I use it to answer you
+  and, if you buy a painting, to arrange the sale and delivery.
 
-  **Who else handles it.** Messages sent through the form are delivered to me by Web3Forms. The website is hosted by GitHub Pages, which records technical data such as IP addresses to run and protect the site. This website uses no cookies, no analytics and no tracking.
 
-  **How long I keep it.** As long as needed to answer you. Records of sales are kept as long as the law requires.
+  **Why I may use it.** To reply to your request before a possible purchase, to
+  carry out a sale, and because I have a legitimate interest in answering
+  enquiries about my work.
 
-  **Your rights.** You can ask me for a copy of your data, or ask me to correct or delete it, by email. You can also complain to the Information Commissioner's Office (ico.org.uk).
-terms_heading: "Buying a painting"
-terms: |
-  Prices are in pounds sterling. Delivery costs are extra and agreed before you buy. Paintings are sold unframed unless stated otherwise.
 
-  If you buy a painting without meeting me in person, you may cancel within 14 days of receiving it. Tell me by email and return the painting in the condition you received it; I will refund the price and the standard delivery cost within 14 days. Commissions made to your own specification are not covered by this right.
+  **Who else handles it.** Messages sent through the form are delivered to me by
+  Web3Forms. The website is hosted by GitHub Pages, which records technical data
+  such as IP addresses to run and protect the site. This website uses no
+  cookies, no analytics and no tracking.
 
-  All paintings and images remain my copyright. Buying a painting does not include the right to reproduce it.
+
+  **How long I keep it.** As long as needed to answer you. Records of sales are
+  kept as long as the law requires.
+
+
+  **Your rights.** You can ask me for a copy of your data, or ask me to correct
+  or delete it, by email. You can also complain to the Information
+  Commissioner's Office (ico.org.uk).
+terms_heading: Buying a painting
+terms: >
+  Prices are in pounds sterling. Delivery costs are extra and agreed before you
+  buy. Paintings are sold unframed unless stated otherwise.
+
+
+  If you buy a painting without meeting me in person, you may cancel within 14
+  days of receiving it. Tell me by email and return the painting in the
+  condition you received it; I will refund the price and the standard delivery
+  cost within 14 days. Commissions made to your own specification are not
+  covered by this right.
+
+
+  All paintings and images remain my copyright. Buying a painting does not
+  include the right to reproduce it.

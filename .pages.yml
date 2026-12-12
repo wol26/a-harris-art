@@ -143,6 +143,45 @@ content:
         type: text
         description: "Pre-filled text in the enquiry form. {title} and {year} are filled in automatically."
 
+  - name: legal
+    label: Legal & Privacy
+    icon: Shield01
+    type: file
+    path: _data/legal.yml
+    fields:
+      - name: show
+        label: Show on website
+        type: boolean
+        default: false
+        description: "Off = no link in the footer and no Legal & Privacy page. Switch on once the texts are complete."
+      - name: link
+        label: Footer link text
+        type: string
+      - name: heading
+        label: Page heading
+        type: string
+      - name: owner_heading
+        label: Heading – who runs the website
+        type: string
+      - name: owner
+        label: Name, address and email
+        type: text
+        description: "Required for a business website in the UK: full name, a real postal address (a PO box is not enough) and an email address. One item per line."
+      - name: privacy_heading
+        label: Heading – privacy
+        type: string
+      - name: privacy
+        label: Privacy notice
+        type: text
+        description: "Leave an empty line between paragraphs. **Text between two stars** becomes bold."
+      - name: terms_heading
+        label: Heading – buying a painting
+        type: string
+      - name: terms
+        label: Terms of sale
+        type: text
+        description: "Leave an empty line between paragraphs. Empty = this part is not shown."
+
   - name: texts
     label: Texts
     icon: TextFont

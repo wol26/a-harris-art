@@ -6,6 +6,7 @@
 {%- assign A = site.data.about -%}
 {%- assign P = site.data.paintings -%}
 {%- assign T = site.data.texts -%}
+{%- assign L = site.data.legal -%}{%- unless L.show == true -%}{%- assign L = nil -%}{%- endunless -%}
 {%- assign name = S.name | default: "A. Harris" -%}
 {%- assign email = S.email | strip -%}
 {%- comment -%} Image paths and alt texts, worked out once for every painting {%- endcomment -%}
@@ -186,6 +187,11 @@ section[data-page=series] h1{position:absolute;left:-9999px}
 .cextra p{margin:0 0 8px}
 footer{border-top:1px solid var(--line);max-width:1240px;padding:22px var(--pad) 40px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 30px;font-size:13px;color:var(--mute)}
 footer a{color:var(--mute)}
+footer .legal{text-underline-offset:3px}
+/* Legal & Privacy page */
+.legalpage{max-width:680px}
+.legalpage h2{font-size:16px;margin:30px 0 8px}
+.legalpage .lt,.legalpage .lt p{font-size:14px;line-height:1.65;color:#444;margin:0 0 10px}
 
 /* Enlarged view */
 .lb{position:fixed;inset:0;background:#fff;display:none;z-index:10;padding:60px var(--pad) 24px;overflow:auto}
@@ -333,6 +339,24 @@ img.missing{background:#f1f1f1;min-height:80px;min-width:80px}
       {%- endif %}
     </div>
   </section>
+{%- if L %}
+
+  <section data-page="legal" class="legalpage">
+    <h1>{{ L.heading | default: "Legal & Privacy" | escape }}</h1>
+    {%- if L.owner and L.owner != "" %}
+    <h2>{{ L.owner_heading | escape }}</h2>
+    <div class="lt">{{ L.owner | strip | newline_to_br }}</div>
+    {%- endif %}
+    {%- if L.privacy and L.privacy != "" %}
+    <h2>{{ L.privacy_heading | escape }}</h2>
+    <div class="lt">{{ L.privacy | strip | markdownify }}</div>
+    {%- endif %}
+    {%- if L.terms and L.terms != "" %}
+    <h2>{{ L.terms_heading | escape }}</h2>
+    <div class="lt">{{ L.terms | strip | markdownify }}</div>
+    {%- endif %}
+  </section>
+{%- endif %}
 </main>
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Painting details">
@@ -362,7 +386,7 @@ img.missing{background:#f1f1f1;min-height:80px;min-width:80px}
 </div>
 
 <footer>
-  <span>© {{ site.time | date: "%Y" }} {{ name | escape }}. {{ T.footer.copyright | escape }}</span>
+  <span>© {{ site.time | date: "%Y" }} {{ name | escape }}. {{ T.footer.copyright | escape }}{% if L %}<span class="sep">·</span><a class="legal" href="#legal">{{ L.link | default: "Legal & Privacy" | escape }}</a>{% endif %}</span>
   {%- if T.footer.text and T.footer.text != "" %}
   <span>{{ T.footer.text | escape }}</span>{% endif %}
 </footer>
@@ -505,7 +529,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 document.querySelectorAll('.slide').forEach(el=>io.observe(el));
 
 // ---------- Pages (one page, sections switched by #link) ----------
-const IDS=['home','all-paintings','series','about','contact'];
+const IDS=['home','all-paintings','series','about','contact','legal'];
 function route(forced){
   let h=forced||location.hash.slice(1); if(h==='paintings')h='all-paintings'; const id=IDS.includes(h)?h:'home';
   document.querySelectorAll('section[data-page]').forEach(s=>s.classList.toggle('on',s.dataset.page===id));

@@ -1,0 +1,274 @@
+- title: Stringed Instruments
+  image: /images/Stringed Instruments  Large.jpeg
+  year: "2026"
+  medium: Acrylic on Canvas
+  size: 20x16in
+  price: £ 500
+  sold: false
+  home: true
+  series: Recent Works
+- title: W. Martyn's
+  image: /images/W. Martyn's Large.jpeg
+  year: "2026"
+  medium: Acrylic on Canvas
+  size: 20x16in
+  price: £ 500
+  sold: false
+  home: true
+  series: Recent Works
+- title: Norfolk Docks
+  image: /images/Norfolk Docks  Large.jpeg
+  year: "2025"
+  medium: Acrylic on Canvas Board
+  size: 12x12in
+  price: £ 250
+  sold: false
+  home: true
+  series: Au Plein Air
+- title: Good Company
+  image: /images/Good Company Large.jpeg
+  year: "2026"
+  medium: Acrylic on Cardboard
+  size: 10x12in
+  sold: true
+  home: true
+  series: Commissions
+- title: "Greece: The Boats"
+  image: /images/The Boats Large.jpeg
+  year: "2026"
+  medium: Acrylic on Canvas Board
+  size: 7x5in
+  price: £ 150
+  sold: false
+  home: true
+  series: Au Plein Air
+- title: "Greece: Morning Light"
+  image: /images/Greece Morning Light Large.jpeg
+  year: "2026"
+  medium: Acrylic on Canvas Board
+  size: 7x5in
+  price: £ 150
+  sold: false
+  home: true
+  series: Au Plein Air
+- title: "Greece: Sail Boats"
+  image: /images/Sail Boats Large.jpeg
+  year: "2026"
+  medium: Acrylic on Canvas Board
+  size: 7x5in
+  price: £ 150
+  sold: false
+  home: true
+  series: Au Plein Air
+- title: "Greece: The Lighthouse"
+  image: /images/The Lighthouse Large.jpeg
+  year: "2026"
+  medium: Acrylic on Canvas Board
+  size: 7x5in
+  price: £ 153
+  sold: false
+  home: true
+  series: Au Plein Air
+- title: "Biarritz: Surf Lessons"
+  image: /images/Surf Lessons Large.jpeg
+  year: "2026"
+  medium: Acrylic on Canvas Board
+  size: 7x5in
+  price: £ 150
+  sold: false
+  home: true
+  series: Au Plein Air
+- title: "London: Wisteria Season"
+  image: /images/Wisteria Season Large.jpeg
+  year: "2026"
+  medium: Acrylic on Canvas Board
+  size: 7x5in
+  price: £ 150
+  sold: false
+  home: true
+  series: Au Plein Air
+- title: Roma
+  image: /images/Roma Large.jpeg
+  year: "2026"
+  medium: Acrylic on Canvas Board
+  size: 7x5in
+  sold: true
+  home: true
+  series: Commissions
+- title: Mimmo
+  image: /images/Mimmo Large.jpeg
+  year: "2026"
+  medium: Acrylic on Canvas
+  size: 24x32in
+  sold: true
+  home: true
+  series: Commissions
+- title: At The Coffee Shop
+  image: /images/At The Coffee Shopjpg Large.jpeg
+  year: "2025"
+  medium: Acrylic on Canvas
+  size: 16x20in
+  sold: true
+  home: true
+  series: Commissions
+- title: Cuivre
+  image: /images/Cuivre Large.jpeg
+  year: "2024"
+  medium: Acrylic on Canvas Board
+  sold: true
+  home: true
+  series: Commissions
+- title: Lake Geneva
+  image: /images/Lake Geneva Large.jpeg
+  year: "2024"
+  medium: Acrylic on Canvas
+  size: 20x16in
+  sold: false
+  home: true
+  series: Au Plein Air
+- title: Paris
+  image: /images/Paris Large.jpeg
+  year: "2024"
+  medium: Acrylic on Canvas
+  size: 4x12in
+  sold: false
+  home: true
+  series: Au Plein Air
+- title: Raphy
+  image: /images/Raphy Large.jpeg
+  year: "2023"
+  medium: Acrylic on Canvas
+  size: 10x12in
+  sold: true
+  home: true
+  series: Commissions
+- title: Angkor Wat
+  image: /images/Angkor Watt.jpeg
+  year: "2023"
+  medium: Acrylic on Canvas
+  size: 60x40in
+  sold: true
+  home: true
+  series: Commissions
+- title: Man and His Dog 2
+  image: /images/A Man and his Dog 2 Large.jpeg
+  year: "2022"
+  medium: Watercolor on paper
+  sold: true
+  home: true
+  series: Commissions
+- title: Man and His Dog 1
+  image: /images/Man and His Dog 1 Large.jpeg
+  year: "2022"
+  medium: Watercolor on paper
+  sold: true
+  home: true
+  series: Commissions
+- title: Colorado in the Snow
+  image: /images/Colorado in the Snow Large.jpeg
+  year: "2022"
+  medium: Acrylic on Canvas
+  sold: true
+  home: true
+  series: Older Work
+- title: The Oasis
+  image: /images/The Oasis Large.jpeg
+  year: "2022"
+  medium: Acrylic on Canvas
+  sold: true
+  home: false
+  series: Older Work
+- title: Washington DC 1
+  image: /images/Washington DC_Georgetown Large.jpeg
+  year: "2022"
+  medium: Acrylic on Canvas Board
+  sold: true
+  home: true
+  series: Older Work
+- title: Washington DC 2
+  image: /images/Washington DC_Georgetown 2 Large.jpeg
+  year: "2022"
+  medium: Acrylic on Canvas Board
+  sold: true
+  home: true
+  series: Older Work
+- title: "London: The Heath "
+  image: /images/img-8565-2-large.jpeg
+  year: "2026"
+  medium: Acrylic on Canvas
+  size: "10x14in "
+  price: £200
+  sold: false
+  home: false
+  series: Au Plein Air
+- title: "Male Portrait "
+  image: /images/img-8566-2-large.jpeg
+  year: "2026"
+  medium: Acrylic on Paper
+  price: £100
+  sold: false
+  home: false
+  series: "Life Drawing "
+- title: "Male Long Pose "
+  image: /images/img-8567-2-large.jpeg
+  year: "2026"
+  medium: Oil on Board
+  size: 9x7in
+  price: £200
+  sold: false
+  home: false
+  series: "Life Drawing "
+- title: Standing Male Nude
+  image: /images/img-8569-2-large.jpeg
+  year: "2026"
+  medium: Oil on Board
+  size: 7x9in
+  price: £200
+  sold: false
+  home: false
+  series: "Life Drawing "
+- title: Seated Male Nude
+  image: /images/img-8570-2-large.jpeg
+  year: "2026"
+  medium: Oil on Board
+  size: 7x9in
+  price: £150
+  sold: false
+  home: false
+  series: "Life Drawing "
+- title: "Paris: At the Market"
+  image: /images/img-8571-2-large.jpeg
+  year: "2025"
+  medium: Acrylic on Tile
+  size: 7x12in
+  price: £150
+  sold: false
+  home: false
+  series: Au Plein Air
+- title: Two Female Nudes
+  image: /images/img-8572-2-large.jpeg
+  year: "2025"
+  medium: Acrylic on Cardboard
+  size: 12x18.5in
+  price: £200
+  sold: false
+  home: false
+  series: "Life Drawing "
+- title: "Seated Woman "
+  image: /images/replace-large.jpeg
+  year: "2025"
+  medium: Acrylic on Cardboard
+  size: 13.x10in
+  price: £150
+  sold: false
+  home: false
+  series: "Life Drawing "
+- title: Seated Long Pose
+  image: /images/img-8574-2-large.jpeg
+  year: "2026"
+  medium: "Acrylic on Tile "
+  size: 8x12in
+  price: £200
+  sold: false
+  home: false
+  series: "Life Drawing "

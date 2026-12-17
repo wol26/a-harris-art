@@ -281,3 +281,12 @@
   sold: false
   home: false
   series: "Life Drawing "
+- title: The Boat House
+  image: /images/img-8641-large.jpeg
+  year: "2026"
+  medium: "Acrylic on Canvas "
+  size: 20x16in
+  price: £450
+  sold: false
+  home: true
+  series: Recent Works

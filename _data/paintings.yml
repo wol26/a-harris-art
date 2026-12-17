@@ -272,3 +272,12 @@
   sold: false
   home: false
   series: "Life Drawing "
+- title: A Day in Richmond
+  image: /images/img-8632-large.jpeg
+  year: "2026"
+  medium: "Acrylic on Canvas "
+  size: 20x16in
+  price: £400
+  sold: false
+  home: true
+  series: Recent Works

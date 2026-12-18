@@ -41,7 +41,7 @@
   size: 12x12in
   price: £ 250
   sold: false
-  home: true
+  home: false
   series: Au Plein Air
 - title: Good Company
   image: /images/Good Company Large.jpeg
@@ -58,7 +58,7 @@
   size: 7x5in
   price: £ 150
   sold: false
-  home: true
+  home: false
   series: Au Plein Air
 - title: "Greece: Morning Light"
   image: /images/Greece Morning Light Large.jpeg
@@ -67,7 +67,7 @@
   size: 7x5in
   price: £ 150
   sold: false
-  home: true
+  home: false
   series: Au Plein Air
 - title: "Greece: Sail Boats"
   image: /images/Sail Boats Large.jpeg
@@ -85,7 +85,7 @@
   size: 7x5in
   price: £ 153
   sold: false
-  home: true
+  home: false
   series: Au Plein Air
 - title: "Biarritz: Surf Lessons"
   image: /images/Surf Lessons Large.jpeg
@@ -94,7 +94,7 @@
   size: 7x5in
   price: £ 150
   sold: false
-  home: true
+  home: false
   series: Au Plein Air
 - title: "London: Wisteria Season"
   image: /images/Wisteria Season Large.jpeg
@@ -103,7 +103,7 @@
   size: 7x5in
   price: £ 150
   sold: false
-  home: true
+  home: false
   series: Au Plein Air
 - title: Roma
   image: /images/Roma Large.jpeg
@@ -111,7 +111,7 @@
   medium: Acrylic on Canvas Board
   size: 7x5in
   sold: true
-  home: true
+  home: false
   series: Commissions
 - title: Mimmo
   image: /images/Mimmo Large.jpeg
@@ -119,7 +119,7 @@
   medium: Acrylic on Canvas
   size: 24x32in
   sold: true
-  home: true
+  home: false
   series: Commissions
 - title: At The Coffee Shop
   image: /images/At The Coffee Shopjpg Large.jpeg
@@ -127,14 +127,14 @@
   medium: Acrylic on Canvas
   size: 16x20in
   sold: true
-  home: true
+  home: false
   series: Commissions
 - title: Cuivre
   image: /images/Cuivre Large.jpeg
   year: "2024"
   medium: Acrylic on Canvas Board
   sold: true
-  home: true
+  home: false
   series: Commissions
 - title: Lake Geneva
   image: /images/Lake Geneva Large.jpeg
@@ -150,7 +150,7 @@
   medium: Acrylic on Canvas
   size: 4x12in
   sold: false
-  home: true
+  home: false
   series: Au Plein Air
 - title: Raphy
   image: /images/Raphy Large.jpeg
@@ -166,21 +166,21 @@
   medium: Acrylic on Canvas
   size: 60x40in
   sold: true
-  home: true
+  home: false
   series: Commissions
 - title: Man and His Dog 2
   image: /images/A Man and his Dog 2 Large.jpeg
   year: "2022"
   medium: Watercolor on paper
   sold: true
-  home: true
+  home: false
   series: Commissions
 - title: Man and His Dog 1
   image: /images/Man and His Dog 1 Large.jpeg
   year: "2022"
   medium: Watercolor on paper
   sold: true
-  home: true
+  home: false
   series: Commissions
 - title: Colorado in the Snow
   image: /images/Colorado in the Snow Large.jpeg
@@ -188,28 +188,28 @@
   medium: Acrylic on Canvas
   sold: true
   home: true
-  series: Older Work
+  series: Earlier Works
 - title: The Oasis
   image: /images/The Oasis Large.jpeg
   year: "2022"
   medium: Acrylic on Canvas
   sold: true
   home: false
-  series: Older Work
+  series: Earlier Works
 - title: Washington DC 1
   image: /images/Washington DC_Georgetown Large.jpeg
   year: "2022"
   medium: Acrylic on Canvas Board
   sold: true
-  home: true
-  series: Older Work
+  home: false
+  series: Earlier Works
 - title: Washington DC 2
   image: /images/Washington DC_Georgetown 2 Large.jpeg
   year: "2022"
   medium: Acrylic on Canvas Board
   sold: true
-  home: true
-  series: Older Work
+  home: false
+  series: Earlier Works
 - title: "London: The Heath "
   image: /images/img-8565-2-large.jpeg
   year: "2026"

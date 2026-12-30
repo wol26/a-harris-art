@@ -34,6 +34,14 @@
   sold: false
   home: true
   series: Recent Works
+- title: Virginia Fields
+  image: /images/img-8753-large.jpeg
+  year: "2026"
+  medium: Acrylic on Canvas
+  size: 20x16in
+  sold: false
+  home: true
+  series: Recent Works
 - title: Norfolk Docks
   image: /images/Norfolk Docks  Large.jpeg
   year: "2025"
@@ -331,14 +339,6 @@
   sold: true
   home: false
   series: 2021 Art Show
-- title: Virginia Fields
-  image: /images/img-8753-large.jpeg
-  year: "2026"
-  medium: Acrylic on Canvas
-  size: 20x16in
-  sold: false
-  home: true
-  series: Recent Works
 - title: Polo
   image: /images/img-8754-2-large.jpeg
   year: "2026"

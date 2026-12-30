@@ -312,5 +312,29 @@
   medium: Acrylic on Canvas
   size: 14x11
   sold: true
-  home: true
+  home: false
+  series: 2021 Art Show
+- title: Snowy Mountains
+  image: /images/img-8746-large.jpeg
+  year: "2021"
+  medium: Acrylic on Canvas
+  size: 24x17
+  sold: true
+  home: false
+  series: 2021 Art Show
+- title: Pond in Spring
+  image: /images/img-8750-large.jpeg
+  year: "2021"
+  medium: Acrylic on Canvas
+  size: 17x24in
+  sold: false
+  home: false
+  series: 2021 Art Show
+- title: From the Window
+  image: /images/img-8751-large.jpeg
+  year: "2021"
+  medium: Acrylic on Canvas
+  size: 24x17in
+  sold: true
+  home: false
   series: 2021 Art Show

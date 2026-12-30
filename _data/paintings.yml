@@ -298,3 +298,19 @@
   sold: true
   home: false
   series: 2021 Art Show
+- title: Spring Flowers
+  image: /images/img-8741-large.jpeg
+  year: "2021"
+  medium: Acrylic on Canvas
+  size: 20x16
+  sold: false
+  home: false
+  series: 2021 Art Show
+- title: Skiers
+  image: /images/img-8745-large.jpeg
+  year: "2021"
+  medium: Acrylic on Canvas
+  size: 14x11
+  sold: true
+  home: true
+  series: 2021 Art Show

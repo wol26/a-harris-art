@@ -338,3 +338,11 @@
   sold: true
   home: false
   series: 2021 Art Show
+- title: Virginia Fields
+  image: /images/img-8753-large.jpeg
+  year: "2026"
+  medium: Acrylic on Canvas
+  size: 20x16in
+  sold: false
+  home: true
+  series: Recent Works

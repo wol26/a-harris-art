@@ -290,3 +290,11 @@
   sold: false
   home: false
   series: "Life Drawing "
+- title: In the Fields
+  image: /images/img-8740-3-large.jpeg
+  year: "2021"
+  medium: Acrylic on Canvas
+  size: 24x17
+  sold: true
+  home: false
+  series: 2021 Art Show

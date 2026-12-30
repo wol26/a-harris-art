@@ -168,15 +168,8 @@
   sold: true
   home: false
   series: Commissions
-- title: Man and His Dog 2
-  image: /images/A Man and his Dog 2 Large.jpeg
-  year: "2022"
-  medium: Watercolor on paper
-  sold: true
-  home: false
-  series: Commissions
-- title: Man and His Dog 1
-  image: /images/Man and His Dog 1 Large.jpeg
+- title: "Man and His Dog: A Series"
+  image: /images/img-8755-large.jpeg
   year: "2022"
   medium: Watercolor on paper
   sold: true
